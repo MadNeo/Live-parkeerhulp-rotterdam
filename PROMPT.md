@@ -27,11 +27,11 @@ De looptijden zijn indicaties uit het aangeleverde overzicht, geen live routeber
 
 ## Livegegevens en bronnen
 
-Gebruik de gemeentelijke parkeerkaart als primaire bron:
+Gebruik de gemeentelijke parkeerkaart als primaire bron. De twee kaartlagen uit versie 2.0 hebben voorrang.
 
 https://kaartlaag.rotterdam.nl/parkeren#51.9097/4.3782/51.9553/4.5430/brt/15597//
 
-De openbare GeoJSON-feed die tijdens de ontwikkeling is gevonden:
+Gebruik de volledige GeoJSON-feed als terugvaloptie.
 
 https://kaartlaag.rotterdam.nl/api/maps/38.json
 
@@ -129,10 +129,16 @@ De detailpagina en kaart gebruiken garage-ID `3efdc8ac-68d2-41a6-9476-83cef44f56
 
 Dit is reserveringsbeschikbaarheid voor de opgegeven periode, geen bevestigde telling van fysiek vrije plaatsen nu. De gecontroleerde respons met Origin https://madneo.github.io bevatte geen Access-Control-Allow-Origin. Gebruik voorlopig de directe bronlink. Een toekomstige koppeling vereist een servercomponent, expliciete periodeweergave, eigen actualiteitscontrole en scheiding van de gemeentelijke live-totalen. Geen CORS-omzeiling via onbekende publieke proxies.
 
-## Actualisatie Interparking en Q-Park — 6 november 2026
+## Actualisatie Interparking en Q-Park — 20 december 2026
 
 Gebruik de officiële locatiepagina's uit de bronnentabel, zonder advertentieparameters. Hercontrole bevestigt totale capaciteit: Kruiskade 269 (266 standaard, 3 laadpunten); Central Plaza 470 (443 standaard, 5 mindervaliden, 22 laadpunten); Weena 480 (waaronder 5 mindervalideplekken). Dit zijn geen aantallen vrije plaatsen. De gecontroleerde pagina's bevatten geen numerieke live-telling; houd vrij en de bezettingsmeter onbekend.
 
 Voeg per genoemde garage een gesloten uitklapvak Praktische informatie toe om de compacte indeling te behouden. Alle drie: 24/7 in- en uitrijden en doorrijhoogte 1,90 m. Beide Interparking-locaties: normaal tarief EUR 1,50 per 17 minuten en EUR 32 per 24 uur. Weena: tarieven niet geladen op de bronpagina; geen bedrag raden. Q-Park vermeldt liftrenovatie (lift buiten gebruik) en wegwerkzaamheden rond Weena. Vermeld controledatum en verwijs naar de bron voor actuele tarieven en meldingen. Central Plaza houdt ingang Kruisstraat 13; benoem het verschil met het aangeleverde nummer 17.
 
 Houd bij bronactualisaties ook de zichtbare sectie ‘Over de gegevens’ actueel: vermeld gecontroleerde capaciteiten, tarieven en controledatum, afzonderlijke uitleg voor gemeentelijke tellingen en ParkBee-reserveringsbeschikbaarheid, en de betekenis van ontbrekende cijfers. Toon bij de drie gecontroleerde commerciële garages de status ‘Capaciteit bekend’. Gebruik begrijpelijke bezoekerstekst; technische API-foutcodes horen in documentatie. Maak expliciet dat statische garagegegevens niet elke minuut worden vernieuwd.
+
+## Versie 2.0 — 20 december 2026
+
+Vraag bij het openen de twee kleine gemeentelijke kaartlagen parallel op. Gebruik https://kaartlaag.rotterdam.nl/api/layers/15249.json voor P+R en https://kaartlaag.rotterdam.nl/api/layers/15288.json voor gemeentelijke garages. Toon elke groep zodra haar cijfers binnen zijn. Bij fouten of ontbrekende waarden mag één gedeelde aanvraag naar https://kaartlaag.rotterdam.nl/api/maps/38.json de ontbrekende tellingen aanvullen. Gebruik dezelfde vijf locatie-ID’s en valideer capaciteit en vrije plaatsen per locatie.
+
+Bewaar alleen de vijf tellingen met ontvangsttijd lokaal. Toon ze bij terugkeer uitsluitend als ze minder dan 60 seconden oud zijn met het label ‘Eerder opgehaald’. Vraag direct nieuwe cijfers op. Laat verouderde of mislukte tellingen weg uit de totalen. Houd uitgeklapte garage-informatie open bij updates. Laad de lettertypen zonder de eerste weergave te blokkeren en gebruik het originele MKW-logo in verkleind WebP-formaat. Behoud de compacte mobiele indeling en het actuele aantal zoekresultaten.
